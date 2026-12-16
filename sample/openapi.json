@@ -1,0 +1,115 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "用户管理系统 API",
+    "version": "1.0.0",
+    "description": "供测试 Agent 生成接口自动化用例的示例接口"
+  },
+  "servers": [{"url": "http://127.0.0.1:8765"}],
+  "paths": {
+    "/users/register": {
+      "post": {
+        "summary": "注册用户",
+        "operationId": "registerUser",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["username", "password", "phone"],
+                "properties": {
+                  "username": {"type": "string", "minLength": 2, "maxLength": 20, "description": "用户名"},
+                  "password": {"type": "string", "minLength": 6, "maxLength": 20, "description": "密码"},
+                  "phone": {"type": "string", "pattern": "^[0-9]{11}$", "description": "手机号"}
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {"description": "注册成功"},
+          "400": {"description": "参数错误"},
+          "409": {"message": "用户已存在"}
+        }
+      }
+    },
+    "/users/login": {
+      "post": {
+        "summary": "用户登录",
+        "operationId": "loginUser",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["username", "password"],
+                "properties": {
+                  "username": {"type": "string"},
+                  "password": {"type": "string"}
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {"description": "登录成功"},
+          "400": {"description": "参数缺失"},
+          "401": {"description": "凭证错误"}
+        }
+      }
+    },
+    "/users/{user_id}": {
+      "get": {
+        "summary": "查询用户",
+        "operationId": "getUser",
+        "parameters": [
+          {"name": "user_id", "in": "path", "required": true, "schema": {"type": "integer"}}
+        ],
+        "responses": {
+          "200": {"description": "查询成功"},
+          "404": {"description": "用户不存在"}
+        }
+      },
+      "put": {
+        "summary": "修改用户",
+        "operationId": "updateUser",
+        "parameters": [
+          {"name": "user_id", "in": "path", "required": true, "schema": {"type": "integer"}}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["phone"],
+                "properties": {
+                  "phone": {"type": "string", "pattern": "^[0-9]{11}$"}
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {"description": "修改成功"},
+          "400": {"description": "参数错误"},
+          "404": {"description": "用户不存在"},
+          "409": {"description": "手机号已占用"}
+        }
+      },
+      "delete": {
+        "summary": "删除用户",
+        "operationId": "deleteUser",
+        "parameters": [
+          {"name": "user_id", "in": "path", "required": true, "schema": {"type": "integer"}}
+        ],
+        "responses": {
+          "200": {"description": "删除成功"},
+          "404": {"description": "用户不存在"}
+        }
+      }
+    }
+  }
+}
