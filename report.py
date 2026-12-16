@@ -3,12 +3,16 @@ import os
 from datetime import datetime
 
 
-def generate(result: dict, output_dir: str) -> tuple[str, str]:
-    """生成 Markdown 和 HTML 两份报告，返回它们的文件路径。"""
+def generate(result: dict, output_dir: str, prefix: str = "api_report",
+             title: str = "接口自动化测试报告") -> tuple[str, str]:
+    """生成 Markdown 和 HTML 两份报告，返回它们的文件路径。
+
+    prefix 区分接口/UI 报告，title 是报告标题。
+    """
     os.makedirs(output_dir, exist_ok=True)
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-    md_path = os.path.join(output_dir, f"api_report_{ts}.md")
-    html_path = os.path.join(output_dir, f"api_report_{ts}.html")
+    md_path = os.path.join(output_dir, f"{prefix}_{ts}.md")
+    html_path = os.path.join(output_dir, f"{prefix}_{ts}.html")
 
     total = result["total"]
     passed = result["passed"]
@@ -17,7 +21,7 @@ def generate(result: dict, output_dir: str) -> tuple[str, str]:
 
     # ---------- Markdown ----------
     md = [
-        "# 接口自动化测试报告",
+        f"# {title}",
         "",
         f"生成时间：{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
         "",
@@ -62,9 +66,9 @@ def generate(result: dict, output_dir: str) -> tuple[str, str]:
 
     rate_color = "#1a7f37" if rate >= 80 else "#b42318"
     html = f"""<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><title>接口自动化测试报告</title></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>{title}</title></head>
 <body style="font-family:-apple-system,PingFang SC,sans-serif;max-width:900px;margin:40px auto;color:#1a1a1a">
-<h1 style="font-size:22px">接口自动化测试报告</h1>
+<h1 style="font-size:22px">{title}</h1>
 <p style="color:#666">生成时间：{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}</p>
 <div style="display:flex;gap:16px;margin:24px 0">
 <div style="flex:1;border:1px solid #e5e5e5;border-radius:10px;padding:16px"><div style="color:#666;font-size:13px">用例总数</div><div style="font-size:28px">{total}</div></div>
